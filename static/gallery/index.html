@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>法线 → 2.5D 模型画廊</title>
+  <link rel="stylesheet" href="/gallery/gallery.css" />
+  <link rel="stylesheet" href="/gallery/light-studio.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/gallery/vendor/three.module.js",
+        "three/addons/": "/gallery/vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">◈</span>
+      <span>复刻NanoBanana3核心功能工作台</span>
+    </a>
+    <nav class="topnav">
+      <a href="/">工作台</a>
+      <a class="active" href="/gallery/">法线画廊</a>
+      <span class="pill" id="sample-count">DSINE · 0 samples</span>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">NORMAL MAPS → INTERACTIVE 2.5D</p>
+        <h1>把每张法线图，<br />变成一个可以转动的模型。</h1>
+      </div>
+      <p class="hero-copy">
+        每个样本都来自本地 DSINE v02 法线估计与深度图。页面用深度重建位移网格，
+        用彩色纹理着色，再把法线作为可切换的表面数据。拖拽旋转、滚轮缩放、拖动光照角度，
+        直接检查这些数据“做出来的模型”是否站得住。
+      </p>
+    </section>
+
+    <section class="stage-shell">
+      <div class="viewport" id="viewport">
+        <canvas id="scene"></canvas>
+        <div class="loading" id="loading">加载模型…</div>
+        <div class="viewport-hud">
+          <span id="hud-size">—</span>
+          <span id="hud-method">DSINE</span>
+        </div>
+        <div class="orbit-hint">拖拽旋转 · 滚轮缩放 · 右键平移</div>
+      </div>
+
+      <aside class="inspector">
+        <p class="eyebrow">CURRENT SAMPLE</p>
+        <h2 id="item-title">加载中</h2>
+        <p class="source" id="item-source"></p>
+
+        <div class="control-group">
+          <span class="label">显示</span>
+          <div class="segmented" id="mode-buttons">
+            <button data-mode="color" class="active">颜色</button>
+            <button data-mode="normal">法线</button>
+            <button data-mode="depth">深度</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="label">视角</span>
+          <div class="zoom-row">
+            <button id="zoom-out" type="button" title="缩小">−</button>
+            <button id="zoom-in" type="button" title="放大">＋</button>
+            <button id="zoom-reset" type="button">重置</button>
+            <span id="zoom-value">100%</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="label">光源</span>
+          <div id="light-panel" class="light-panel"></div>
+        </div>
+
+        <div class="control-group switches">
+          <label><input id="normal-toggle" type="checkbox" /> 叠加法线贴图</label>
+          <label><input id="wire-toggle" type="checkbox" /> 线框</label>
+          <label><input id="rotate-toggle" type="checkbox" /> 自动旋转</label>
+        </div>
+
+        <button class="ghost" id="reset">重置视角</button>
+
+        <div class="legend">
+          <div><span class="dot color"></span>颜色纹理</div>
+          <div><span class="dot normal"></span>DSINE 法线</div>
+          <div><span class="dot depth"></span>相对深度</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="collection">
+      <div class="collection-head">
+        <div>
+          <p class="eyebrow">ALL NORMAL SAMPLES</p>
+          <h2>全部法线样本</h2>
+        </div>
+        <p class="collection-note">点击任意卡片，加载它的 2.5D 模型。</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="method">
+      <div>
+        <p class="eyebrow">PIPELINE</p>
+        <h2>这些模型是怎么来的</h2>
+      </div>
+      <ol>
+        <li><strong>DSINE v02</strong> 估计相机空间法线（非商用研究权重）。</li>
+        <li><strong>Depth Anything V2</strong> 提供相对深度，归一化为 8-bit 位移图。</li>
+        <li>浏览器按 220×220 网格抬升顶点，计算顶点法线，贴上原图纹理。</li>
+        <li>法线/深度可作为纹理切换；线框与光照角度帮助检查曲面是否合理。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>本地优先 · 非商用模型 · AGPL-3.0-or-later</span>
+    <a href="/">返回工作台</a>
+  </footer>
+
+  <script type="module" src="/gallery/gallery.js"></script>
+</body>
+</html>

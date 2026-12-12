@@ -1,0 +1,45 @@
+# =====================================================================
+# 复刻NanoBanana3核心功能工作台 — 配置模板
+# 复制为 config.yaml 后填写你自己的端点与 Key；config.yaml 不会被提交。
+# =====================================================================
+
+server:
+  host: 127.0.0.1          # 默认仅本机；开放 0.0.0.0 时必须设置 api_token
+  port: 8266
+  api_token: ""            # 留空=仅浏览器会话认证；非空时可被 Bearer Token 调用
+  cors_origins: []         # 默认关闭跨源；需要时填写来源
+  startup_token_ttl: 300   # 启动握手令牌有效期（秒）
+  session_ttl: 43200       # 会话有效期（秒）
+
+providers:
+  - name: agnes
+    base_url: https://api.agnes-ai.cn/v1
+    api_keys:
+      - "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    key_file: ""             # 可选：从本地文件读取 sk- Key（相对项目根，文件需 gitignore）
+    model: agnes-image-2.1-flash
+    text_model: ""           # 可选：文本模型（OpenAI 兼容 /chat/completions），用于故事板分镜设计；留空=模板分镜
+    edit_style: generations_extra_body   # edits_multipart | generations_extra_body | generations_image_field
+    timeout: 120
+    proxy: ""              # 例如 http://127.0.0.1:10808；留空=直连
+    max_concurrency: 20    # 全局闸门另有 20 并发上限；此处不要超过 20
+    capabilities: {}        # 由探针写入；也可手动覆盖
+
+rate_limit:
+  max_concurrency: 20      # 全局最大并发（硬上限 20）
+  batch_size: 20           # 每 20 次请求休息一次
+  cooldown_seconds: 60     # 休息 1 分钟
+
+local:
+  tier: auto               # auto | 4g | 8g
+  device: auto             # auto | cuda | cpu
+  models_dir: models        # 所有权重集中目录；可用 NB_MODELS_DIR 指到任意大盘目录
+  download_source: modelscope   # modelscope | huggingface
+  max_image_side: 2048
+  gpu_lock: true
+
+features:
+  enable_anime_layers: true
+  enable_svg_ai: true
+  enable_tryon_local: true
+  enable_storyboard_llm: true

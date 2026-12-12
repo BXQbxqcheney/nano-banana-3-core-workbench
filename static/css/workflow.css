@@ -1,0 +1,161 @@
+/* 实时工作流图谱 —— 参考谣言识别器 workflow.js/workflow.css 的树状图谱方案移植。
+   无 vendor 依赖；深浅色跟随工作台 data-theme。 */
+
+:root {
+  --wf-bg: #fafafa;
+  --wf-card: #ffffff;
+  --wf-border: rgba(0, 0, 0, 0.1);
+  --wf-text: #171717;
+  --wf-muted: #6b7280;
+  --wf-accent: #0a72ef;
+  --wf-done: #10a37f;
+  --wf-running: #0a72ef;
+  --wf-failed: #d93025;
+  --wf-log-bg: #f4f4f5;
+}
+[data-theme="dark"] {
+  --wf-bg: #0d0d0d;
+  --wf-card: #171717;
+  --wf-border: rgba(255, 255, 255, 0.12);
+  --wf-text: #ececec;
+  --wf-muted: #9ca3af;
+  --wf-accent: #4c9aff;
+  --wf-done: #34c79a;
+  --wf-running: #4c9aff;
+  --wf-failed: #ff6b5f;
+  --wf-log-bg: #1f1f1f;
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--wf-bg);
+  color: var(--wf-text);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.wf-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--wf-border);
+  background: var(--wf-card);
+  flex-wrap: wrap;
+}
+.wf-topbar .wf-title { font-weight: 700; font-size: 15px; }
+.wf-topbar .wf-meta { color: var(--wf-muted); font-size: 12px; }
+.wf-topbar .wf-status { font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--wf-border); }
+.wf-topbar .wf-status.done { color: var(--wf-done); }
+.wf-topbar .wf-status.running { color: var(--wf-running); }
+.wf-topbar .wf-status.failed { color: var(--wf-failed); }
+.wf-topbar .wf-spacer { flex: 1; }
+.wf-topbar button {
+  border: 1px solid var(--wf-border);
+  background: transparent;
+  color: var(--wf-text);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.wf-topbar button:hover { border-color: var(--wf-accent); color: var(--wf-accent); }
+
+.wf-viewport {
+  position: absolute;
+  inset: 54px 0 0 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.wf-viewport.grabbing { cursor: grabbing; }
+.wf-canvas { transform-origin: 0 0; padding: 18px 18px 40px 18px; }
+
+.wf-tree { display: flex; flex-direction: column; gap: 10px; max-width: 980px; }
+
+.wf-node {
+  background: var(--wf-card);
+  border: 1px solid var(--wf-border);
+  border-left: 3px solid var(--wf-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.wf-node.done { border-left-color: var(--wf-done); }
+.wf-node.running { border-left-color: var(--wf-running); }
+.wf-node.streaming { border-left-color: var(--wf-running); }
+.wf-node.failed { border-left-color: var(--wf-failed); }
+
+.wf-node-head { display: flex; align-items: center; gap: 8px; }
+.wf-node-head .wf-label { font-weight: 650; font-size: 14px; }
+.wf-node-head .wf-badge {
+  font-size: 10px;
+  color: var(--wf-muted);
+  border: 1px solid var(--wf-border);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.wf-node-head .wf-toggle {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--wf-muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+.wf-node-head .wf-count { color: var(--wf-muted); font-size: 11px; }
+
+.wf-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--wf-log-bg);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.wf-progress .wf-bar { height: 100%; width: 0; background: var(--wf-running); transition: width 0.3s; }
+.wf-node.done .wf-bar { background: var(--wf-done); }
+
+.wf-logs {
+  margin-top: 8px;
+  background: var(--wf-log-bg);
+  border-radius: 8px;
+  padding: 6px 10px;
+  max-height: 180px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--wf-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.wf-logs .wf-log-line { display: block; }
+.wf-children { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.wf-node .wf-node { background: var(--wf-bg); }
+
+.wf-stream {
+  margin-top: 8px;
+  background: var(--wf-log-bg);
+  border-radius: 8px;
+  padding: 8px 10px;
+  max-height: 220px;
+  overflow: auto;
+  font-size: 12.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.wf-stream-reason { color: var(--wf-muted); }
+
+.wf-empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--wf-muted);
+}
+.wf-hint { color: var(--wf-muted); font-size: 12px; margin-top: 4px; }
+
+@media print {
+  .wf-topbar button { display: none; }
+  .wf-viewport { position: static; overflow: visible; }
+  .wf-canvas { transform: none !important; }
+}

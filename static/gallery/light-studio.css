@@ -1,0 +1,41 @@
+.light-panel {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  background: rgba(8, 11, 18, 0.42);
+}
+.light-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.light-actions button {
+  appearance: none; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 8px;
+  padding: 6px 8px; background: rgba(255, 255, 255, 0.03); color: #93a4bd;
+  font: inherit; font-size: 10px; cursor: pointer;
+}
+.light-actions button:hover { color: #e7edf7; border-color: rgba(138, 180, 255, 0.45); }
+.light-actions button.active { color: #07101f; background: #8ab4ff; font-weight: 700; }
+.light-list { display: grid; gap: 5px; }
+.light-row {
+  display: grid; grid-template-columns: 18px 30px 24px minmax(0, 1fr) 28px 18px;
+  align-items: center; gap: 5px;
+  padding: 5px 6px; border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 8px; background: rgba(255, 255, 255, 0.025);
+}
+.light-enabled { display: grid; place-items: center; }
+.light-enabled input { accent-color: #63e6be; width: 13px; height: 13px; }
+.light-kind { color: #93a4bd; font-size: 9px; letter-spacing: 0.04em; }
+.light-color { width: 22px; height: 18px; padding: 0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; }
+.light-intensity { width: 100%; min-width: 34px; accent-color: #8ab4ff; }
+.light-value { color: #93a4bd; font-size: 9px; font-variant-numeric: tabular-nums; }
+.light-delete {
+  width: 18px; height: 18px; border: 0; border-radius: 5px; background: transparent;
+  color: #93a4bd; font-size: 14px; line-height: 1; cursor: pointer;
+}
+.light-delete:hover { color: #ff8a8a; background: rgba(255, 100, 100, 0.12); }
+.light-hint { margin: 0; color: #93a4bd; font-size: 9px; line-height: 1.5; }
+.viewer-light-panel {
+  position: fixed; top: 66px; right: 16px; z-index: 3; width: min(300px, calc(100vw - 32px));
+  padding: 12px; background: rgba(8, 11, 18, 0.86); backdrop-filter: blur(16px);
+  border-color: rgba(148, 163, 184, 0.24); box-shadow: 0 16px 50px rgba(0, 0, 0, 0.42);
+}
+.viewer-light-panel.hidden { display: none; }

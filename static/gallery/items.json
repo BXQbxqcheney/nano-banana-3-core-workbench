@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "slug": "apple",
+      "title": "红苹果 · 产品级法线",
+      "source": "官方 perceive 用例",
+      "width": 768,
+      "height": 768,
+      "normals": "dsine",
+      "depth_scale": 0.5
+    },
+    {
+      "slug": "glass_knight",
+      "title": "玻璃骑士 · 透明与折射",
+      "source": "复杂案例 · 玻璃棋子",
+      "width": 768,
+      "height": 768,
+      "normals": "dsine",
+      "depth_scale": 0.5
+    },
+    {
+      "slug": "soda_can",
+      "title": "汽水罐 · 圆柱曲面",
+      "source": "复杂案例 · 产品编辑",
+      "width": 768,
+      "height": 768,
+      "normals": "dsine",
+      "depth_scale": 0.5
+    },
+    {
+      "slug": "basketball_pack",
+      "title": "篮球包装 · 平面与印花",
+      "source": "复杂案例 · 包装盒",
+      "width": 768,
+      "height": 768,
+      "normals": "dsine",
+      "depth_scale": 0.5
+    },
+    {
+      "slug": "western_illustration",
+      "title": "西部插画 · 多主体场景",
+      "source": "复杂案例 · 9 层插画对照",
+      "width": 768,
+      "height": 768,
+      "normals": "dsine",
+      "depth_scale": 0.5
+    },
+    {
+      "slug": "kyoto_poster",
+      "title": "京都海报 · 分层图形",
+      "source": "复杂案例 · 3–6 层海报",
+      "width": 768,
+      "height": 768,
+      "normals": "dsine",
+      "depth_scale": 0.5
+    },
+    {
+      "slug": "crowded_market",
+      "title": "市集 · 拥挤场景",
+      "source": "复杂案例 · 多目标分割",
+      "width": 768,
+      "height": 768,
+      "normals": "dsine",
+      "depth_scale": 0.5
+    },
+    {
+      "slug": "cloud_sticker",
+      "title": "云朵贴纸 · 扁平插画",
+      "source": "官方 sticker 用例",
+      "width": 768,
+      "height": 768,
+      "normals": "dsine",
+      "depth_scale": 0.5
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实时工作流图谱 · 复刻NanoBanana3核心功能工作台</title>
+  <link rel="stylesheet" href="/css/workflow.css" />
+  <script>
+    // 深浅色跟随工作台偏好（localStorage['nb_theme']），防首帧闪色
+    (function () {
+      var theme = "light";
+      try { theme = localStorage.getItem("nb_theme") || "light"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body>
+  <div class="wf-topbar">
+    <span class="wf-title">实时工作流图谱</span>
+    <span class="wf-status" id="wf-task-status">连接中…</span>
+    <span class="wf-meta" id="wf-task-meta">task: ?</span>
+    <span class="wf-spacer"></span>
+    <button id="wf-collapse" type="button">全部折叠</button>
+    <button id="wf-expand" type="button">全部展开</button>
+    <button id="wf-export" type="button">导出 HTML</button>
+    <a href="/" id="wf-back" style="font-size:12px;color:inherit;">返回工作台</a>
+  </div>
+  <div class="wf-viewport" id="wf-viewport">
+    <div class="wf-canvas" id="wf-canvas">
+      <div class="wf-empty" id="wf-empty">正在连接任务事件流…</div>
+    </div>
+  </div>
+  <script type="module" src="/js/workflow.js"></script>
+</body>
+</html>

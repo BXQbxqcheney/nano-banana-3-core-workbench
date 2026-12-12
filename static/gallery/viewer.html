@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D 法线预览</title>
+  <link rel="stylesheet" href="/gallery/light-studio.css" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #080b12; }
+    body { font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #e7edf7; }
+    #view { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(74,107,170,.26), transparent 60%), linear-gradient(160deg,#0d1421,#070a10 70%); }
+    #view canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    #view canvas:active { cursor: grabbing; }
+    .head { position: fixed; top: 16px; left: 20px; right: 20px; z-index: 2; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; }
+    .head h1 { margin: 0; font-size: 13px; font-weight: 650; letter-spacing: .02em; }
+    .head p { margin: 4px 0 0; color: #93a4bd; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .hint { color: #93a4bd; font-size: 10px; letter-spacing: .04em; align-self: center; }
+    .bar { position: fixed; left: 50%; bottom: 18px; z-index: 2; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 7px; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; background: rgba(8,11,18,.72); backdrop-filter: blur(14px); }
+    .bar button { appearance: none; border: 0; border-radius: 9px; padding: 8px 12px; background: transparent; color: #93a4bd; font: inherit; font-size: 11px; cursor: pointer; }
+    .bar button.active { background: #8ab4ff; color: #07101f; font-weight: 700; }
+    .bar label { display: flex; align-items: center; gap: 8px; color: #93a4bd; font-size: 10px; padding: 0 8px; }
+    .bar input[type=range] { width: 90px; accent-color: #8ab4ff; }
+    .loading { position: fixed; inset: 0; display: grid; place-items: center; color: #93a4bd; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; background: rgba(8,11,18,.5); transition: opacity .3s ease; }
+    .loading.hidden { opacity: 0; pointer-events: none; }
+    @media (max-width: 640px) { .bar { width: calc(100% - 24px); justify-content: center; } .hint { display: none; } }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "/gallery/vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="view"></div>
+  <div class="head">
+    <div>
+      <h1 id="title">2.5D 预览</h1>
+      <p>DSINE normals · depth displacement</p>
+    </div>
+    <span class="hint">拖拽旋转 · 滚轮缩放 · 右键平移</span>
+  </div>
+  <div class="bar">
+    <button data-mode="color" class="active">颜色</button>
+    <button data-mode="normal">法线</button>
+    <button data-mode="depth">深度</button>
+    <button id="zoom-out" title="缩小">−</button>
+    <button id="zoom-in" title="放大">＋</button>
+    <button id="zoom-reset">重置</button>
+    <button id="light-toggle">光源</button>
+    <button id="rotate">自动旋转</button>
+  </div>
+  <div id="light-panel" class="light-panel viewer-light-panel hidden"></div>
+  <div class="loading" id="loading">加载深度模型…</div>
+  <script type="module" src="/gallery/viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复刻NanoBanana3核心功能工作台</title>
+<meta name="description" content="复刻NanoBanana3核心功能工作台 — 单工作台对话式图像生成与精准编辑">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("nb_theme");
+    if (t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+})();
+</script>
+</head>
+<body class="studio">
+
+<aside class="rail">
+  <div class="rail-brand" title="复刻NanoBanana3核心功能工作台">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/></svg>
+  </div>
+  <button id="new-chat" class="rail-btn" title="新对话" aria-label="新对话">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+  </button>
+  <button id="btn-history" class="rail-btn" title="历史记录" aria-label="历史记录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>
+  </button>
+  <button id="btn-launcher" class="rail-btn" title="全部入口" aria-label="全部入口">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+  </button>
+  <div class="rail-status" id="status-pill" title="服务状态">
+    <span class="dot"></span>
+  </div>
+  <div class="rail-foot">
+    <button id="theme-toggle" class="rail-btn" title="切换深浅色" aria-label="切换深浅色">
+      <svg id="theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+    <button id="btn-settings" class="rail-btn" title="设置" aria-label="设置">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+</aside>
+
+<main class="studio-main">
+  <header class="studio-head">
+    <div>
+      <h1>复刻NanoBanana3核心功能工作台</h1>
+      <p>上传图片或直接描述；生成、精准编辑、抠图、分层都在同一条对话里。</p>
+    </div>
+    <div class="head-meta">
+      <span class="meta-chip" id="version-chip">v0.1.4</span>
+      <a class="meta-chip" href="/gallery/" target="_blank" rel="noopener">法线画廊</a>
+      <a class="meta-chip" href="/start.cmd" download>start.cmd</a>
+      <span class="meta-chip" id="gate-chip">并发 20 · 每 20 次休息 60s</span>
+    </div>
+  </header>
+
+  <div class="chat-scroll" id="chat-scroll">
+    <section class="hero" id="hero">
+      <h2>今天想改什么？</h2>
+      <p>上传一张图，或直接描述你要生成的画面。</p>
+      <div class="hero-chips">
+        <button class="suggestion" data-suggestion="抠掉背景，输出透明 PNG">抠掉背景</button>
+        <button class="suggestion" data-suggestion="把这张图改成绿色主题，保持构图">精准编辑</button>
+        <button class="suggestion" data-suggestion="把这张图拆成分层素材">拆图层</button>
+        <button class="suggestion" data-suggestion="生成一张极简产品海报，留白充足">文生图</button>
+      </div>
+    </section>
+    <div class="messages" id="messages"></div>
+  </div>
+
+  <div class="composer-wrap">
+    <div id="tool-drawer" class="tool-drawer hidden">
+      <div class="drawer-head">
+        <span id="drawer-title">工具</span>
+        <button id="drawer-close" class="icon-btn" aria-label="关闭">×</button>
+      </div>
+      <div id="drawer-body"></div>
+    </div>
+    <div class="composer">
+      <input id="attach-input" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      <button id="attach-btn" class="composer-icon" title="上传图片（可多选）" aria-label="上传图片">+</button>
+      <div class="composer-main">
+        <div id="attach-preview" class="attach-preview hidden"></div>
+        <textarea id="prompt" rows="1" placeholder="描述你要生成或修改的内容…"></textarea>
+        <div class="composer-tools">
+          <button class="tool-chip" data-tool="transparent">抠图</button>
+          <button class="tool-chip" data-tool="mask">精准编辑</button>
+          <button class="tool-chip" data-tool="pick">点选对象</button>
+          <button class="tool-chip" data-tool="layers">图层</button>
+          <button class="tool-chip" data-tool="anime">动漫分层</button>
+          <button class="tool-chip" data-tool="svg">SVG</button>
+          <button class="tool-chip" data-tool="pdf">PDF</button>
+          <button class="tool-chip" data-tool="storyboard">故事板</button>
+          <button class="tool-chip" data-tool="perceive">感知</button>
+          <button class="tool-chip" data-tool="tryon">试穿</button>
+        </div>
+      </div>
+      <button id="send-btn" class="send-btn" title="发送" aria-label="发送">发送</button>
+    </div>
+    <p class="composer-hint"><a id="workflow-link" class="hidden" href="#" target="_blank" rel="noopener">实时工作流图谱 ▸</a> Enter 发送 · Shift+Enter 换行 · 图片会发送到你配置的 Provider</p>
+  </div>
+</main>
+
+<aside id="history-panel" class="history-panel hidden" aria-label="历史记录">
+  <div class="history-head">
+    <div>
+      <p class="eyebrow">HISTORY</p>
+      <h2>历史记录</h2>
+    </div>
+    <div class="history-head-actions">
+      <button id="history-new" class="btn-secondary btn-small" type="button">+ 新对话</button>
+      <button id="history-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+    </div>
+  </div>
+  <div id="history-list" class="history-list"></div>
+  <div class="history-foot">
+    <button id="history-undo" class="btn-secondary btn-small" type="button">↶ 撤销上一轮</button>
+    <p class="hint">撤销会删除当前会话最后一条用户消息及其生成结果。</p>
+  </div>
+</aside>
+
+<div id="launcher-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="launcher-title">
+  <div class="modal-card launcher-card">
+    <div class="modal-head">
+      <h2 id="launcher-title">全部入口</h2>
+      <button id="launcher-close" class="icon-btn" title="关闭" aria-label="关闭">×</button>
+    </div>
+    <div class="launcher-body">
+      <div class="launcher-status" id="launcher-status">正在读取服务状态…</div>
+      <div class="launcher-grid">
+        <a class="launcher-item" href="/"><strong>工作台</strong><span>对话、编辑、拆层</span></a>
+        <button class="launcher-item" data-action="new-chat" type="button"><strong>新对话</strong><span>开启空白会话</span></button>
+        <button class="launcher-item" data-action="history" type="button"><strong>历史记录</strong><span>找回之前的会话</span></button>
+        <button class="launcher-item" data-action="pdf" type="button"><strong>PDF 页面</strong><span>上传、旋转、设为底图</span></button>
+        <button class="launcher-item" data-action="storyboard" type="button"><strong>故事板</strong><span>按 brief 生成分镜图</span></button>
+        <a class="launcher-item" href="/gallery/" target="_blank" rel="noopener"><strong>法线画廊</strong><span>8 个 2.5D 可交互模型</span></a>
+        <a class="launcher-item" href="/api/docs" target="_blank" rel="noopener"><strong>API 文档</strong><span>OpenAPI / Swagger</span></a>
+        <button class="launcher-item" data-action="settings" type="button"><strong>设置</strong><span>Provider、Key、模型</span></button>
+        <a class="launcher-item" href="/api/v1/models" target="_blank" rel="noopener"><strong>模型状态</strong><span>本地权重 readiness</span></a>
+        <a class="launcher-item launcher-start" href="/start.cmd" download><strong>一键启动服务</strong><span>下载 start.cmd，双击运行</span></a>
+      </div>
+      <div class="launcher-command">
+        <span>Windows 启动</span>
+        <code>start.cmd</code>
+        <button id="copy-start-cmd" class="btn-secondary btn-small" type="button">复制命令</button>
+      </div>
+      <p class="hint">当前页面已由本地服务提供；start.cmd 用于下次一键启动或迁移到新机器。</p>
+    </div>
+  </div>
+</div>
+
+<div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="settings-title">设置</h2>
+      <button id="btn-close-settings" class="icon-btn" title="关闭" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <section class="form-section">
+        <h3>Provider</h3>
+        <label>Base URL<input id="f-base-url" placeholder="https://api.example.com/v1" autocomplete="off"></label>
+        <label>模型<input id="f-model" placeholder="agnes-image-2.1-flash" autocomplete="off"></label>
+        <label>文本模型（故事板分镜设计，可选）<input id="f-text-model" placeholder="例如 gpt-4o-mini / qwen-plus，走同一 Base URL" autocomplete="off"></label>
+        <label>编辑接口风格
+          <select id="f-edit-style">
+            <option value="generations_extra_body">generations_extra_body</option>
+            <option value="edits_multipart">edits_multipart</option>
+            <option value="generations_image_field">generations_image_field</option>
+          </select>
+        </label>
+        <label>Key 文件（可选，相对项目根）<input id="f-key-file" placeholder="n-agnes-key.txt" autocomplete="off"></label>
+        <label>API Keys（一行一个；留空保持已配置）<textarea id="f-api-keys" rows="3" placeholder="sk-..."></textarea></label>
+        <label>代理（可选）<input id="f-proxy" placeholder="http://127.0.0.1:10808" autocomplete="off"></label>
+        <label>单 Provider 并发上限（≤20）<input id="f-max-concurrency" type="number" min="1" max="20" value="20"></label>
+      </section>
+      <section class="form-section">
+        <h3>本地模型</h3>
+        <div class="form-row">
+          <label>档位<select id="f-tier"><option value="auto">auto</option><option value="8g">8g</option><option value="4g">4g</option></select></label>
+          <label>设备<select id="f-device"><option value="auto">auto</option><option value="cuda">cuda</option><option value="cpu">cpu</option></select></label>
+          <label>下载源<select id="f-source"><option value="modelscope">modelscope</option><option value="huggingface">huggingface</option></select></label>
+        </div>
+      </section>
+      <section class="form-section">
+        <h3>请求闸门</h3>
+        <div class="form-row">
+          <label>全局并发<input id="f-gate-concurrency" type="number" min="1" max="20" value="20"></label>
+          <label>每批请求数<input id="f-gate-batch" type="number" min="1" value="20"></label>
+          <label>休息秒数<input id="f-gate-cooldown" type="number" min="0" value="60"></label>
+        </div>
+        <p class="hint">硬约束：并发 ≤20；每 20 次请求休息 60 秒；Key 按 Least-Used 雨露均沾。</p>
+      </section>
+      <section class="form-section">
+        <h3>Key 池状态</h3>
+        <div id="key-list" class="key-list"></div>
+        <div class="form-actions">
+          <button id="btn-refresh-keys" class="btn-secondary btn-small">刷新</button>
+          <button id="btn-reset-keys" class="btn-secondary btn-small">强制终止冷却</button>
+        </div>
+      </section>
+    </div>
+    <div class="modal-foot">
+      <span id="save-hint" class="hint"></span>
+      <div class="form-actions">
+        <button id="btn-cancel-settings" class="btn-secondary">取消</button>
+        <button id="btn-save-settings" class="btn-primary">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="normal-viewer" class="normal-viewer hidden" role="dialog" aria-modal="true" aria-label="法线 3D 预览">
+  <div class="normal-viewer-card">
+    <button id="normal-viewer-close" class="normal-viewer-close" aria-label="关闭">×</button>
+    <iframe id="normal-viewer-frame" class="normal-viewer-frame" title="法线 3D 预览"></iframe>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

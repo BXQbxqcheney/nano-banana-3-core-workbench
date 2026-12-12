@@ -1,0 +1,47 @@
+# NOTICE
+
+本项目的**代码**以 **AGPL-3.0-or-later** 发布，开发者 **白小谦**，反馈邮箱 **qianxlfk@163.com**。
+
+**模型权重不随本项目分发**。项目只提供下载/加载接口；每个模型权重按其自身许可使用。默认使用场景为非商用；商用前请自行核对并替换为可商用模型。
+
+## 当前使用/已下载的模型
+
+| 模型 | 用途 | 权重/代码许可 | 商业使用 |
+|---|---|---|---|
+| BiRefNet General | 抠图 / alpha matte | MIT | 允许 |
+| SAM ViT-B (facebook/sam-vit-base) | 点选/框选分割 | Apache-2.0 | 允许 |
+| GroundingDINO Tiny (IDEA-Research) | 文本目标检测 | Apache-2.0 | 允许 |
+| Depth Anything V2 Small | 相对深度 | Apache-2.0（仅 Small；Base/Large/Giant 为 CC-BY-NC-4.0） | 允许（仅 Small） |
+| DSINE v02 (baegwangbin/DSINE) | 表面法线 | Imperial College 非商用研究许可 | 非商用 |
+| LaMa ONNX (Carve/LaMa-ONNX) | 背景/文字补全 | Apache-2.0 导出；原 Places2 权重有非商用限制 | 非商用 |
+| RapidOCR (onnxruntime) | 文字检测/识别 | Apache-2.0 | 允许 |
+| 百度 Unlimited-SVG（官方权重） | 对象层纯矢量重绘 | MIT | 允许 |
+| Unlimited-SVG Q4_K_M GGUF（社区量化，woaidamoxing123） | 8GB/CPU 推理 | MIT（转换仓库）；原始权重 MIT | 允许 |
+| llama.cpp（补丁版，commit ce94c09） | Unlimited-SVG GGUF 推理 | MIT | 允许 |
+| vtracer | 位图矢量化（可选回退） | MIT | 允许 |
+| PyMuPDF | PDF 渲染 | AGPL-3.0 | 允许（AGPL） |
+
+## 代码依赖
+
+FastAPI（MIT）、uvicorn（BSD）、httpx（BSD）、Pydantic（MIT）、Pillow（MIT-CMU）、NumPy（BSD）、OpenCV（Apache-2.0）、PyTorch（BSD）、torchvision（BSD）、Transformers（Apache-2.0）、timm（Apache-2.0）、geffnet（MIT）、onnxruntime（MIT）、scikit-image（BSD）、HuggingFace Hub（Apache-2.0）、ModelScope（Apache-2.0）。
+
+## 未随项目分发、但 Spec 中列出的可选模型
+
+| 模型 | 许可 | 说明 |
+|---|---|---|
+| Depth Pro 2 | Apple Machine Learning Research Model License（研究/非商用） | 未接入 |
+| CatVTON | CC BY-NC-SA 4.0 | 未接入；当前用 API 参考图试穿 |
+| See-through LayerDiff3D NF4 / Marigold NF4 | 动漫语义分层（实验性） | 代码 Apache-2.0；权重 OpenRAIL++/RAIL-M 类研究许可 | 非商用 |
+| Qwen3-4B | Apache-2.0 | 故事板 LLM 可选，未接入 |
+
+## 内容凭证
+
+调用第三方生图/编辑 Provider 时，输出可能带有 SynthID、C2PA 或其他来源标识；本项目不提供、也不得用于去除或遮挡这些标识。
+
+## README 对比图版权说明
+
+`docs/images/compare_*.png` 的中栏示例图取自 **Google Cloud 官方文档中公开的 Nano Banana 3 示例**（© Google）。这些图片仅用于"同一输入能力对照"演示，版权归原作者所有；如需商业化使用本项目，请自行替换这些图片。左栏官方输入同样来自 Google 公开示例；右栏及所有截图为本项目本地输出的原创内容。
+
+## 参考项目
+
+UI 与开源交付形式参考 `gpt-image-2.6-复刻`（仅参考形式，代码为本项目独立实现）。
